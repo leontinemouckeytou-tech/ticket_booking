@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Connexion — Billetterie{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <h1>Connexion</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    <label>{{ form.email.label }}</label>
+    {{ form.email(class="field") }}
+    {% for err in form.email.errors %}<p class="err">{{ err }}</p>{% endfor %}
+
+    <label>{{ form.password.label }}</label>
+    {{ form.password(class="field") }}
+    {% for err in form.password.errors %}<p class="err">{{ err }}</p>{% endfor %}
+
+    <label class="check">{{ form.remember() }} {{ form.remember.label.text }}</label>
+
+    {{ form.submit(class="btn btn-solid btn-block") }}
+  </form>
+  <p class="auth-alt">Pas encore de compte ? <a href="{{ url_for('auth.register') }}">Créer un compte</a></p>
+</div>
+{% endblock %}

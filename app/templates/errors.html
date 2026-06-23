@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Erreur {{ code }} — Billetterie{% endblock %}
+{% block content %}
+<div class="empty">
+  <h1 style="font-size:3rem;margin:0">{{ code }}</h1>
+  <p>{{ message }}</p>
+  <a class="btn btn-solid" href="{{ url_for('main.index') }}">Retour à l'accueil</a>
+</div>
+{% endblock %}

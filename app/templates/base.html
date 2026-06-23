@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Billetterie{% endblock %}</title>
+  <!-- Polices : modernes et lisibles (chargées en ligne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <span class="brand-mark">◖◗</span> Billetterie
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('main.index') }}">Événements</a>
+        {% if current_user.is_authenticated %}
+          {% if current_user.is_admin %}
+            <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+          {% endif %}
+          <a href="{{ url_for('auth.profile') }}">Mon profil</a>
+          <a class="btn btn-ghost" href="{{ url_for('auth.logout') }}">Déconnexion</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Connexion</a>
+          <a class="btn btn-solid" href="{{ url_for('auth.register') }}">Créer un compte</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <!-- Messages flash (succès, erreurs, infos) -->
+  <div class="container flash-zone">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Projet de session — Système de réservation de billets · Flask · {{ now_year }}
+    </div>
+  </footer>
+</body>
+</html>

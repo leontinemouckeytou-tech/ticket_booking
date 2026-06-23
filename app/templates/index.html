@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Événements — Billetterie{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Réserve ta place</p>
+  <h1>Des billets pour les événements qui comptent.</h1>
+  <p class="lede">Concerts, conférences, spectacles — trouve un événement, choisis tes places, réserve en quelques secondes.</p>
+</section>
+
+<!-- Barre de recherche + filtre par catégorie (méthode GET : tout est dans l'URL) -->
+<form class="search-bar" method="get" action="{{ url_for('main.index') }}">
+  <input type="text" name="q" value="{{ recherche }}" placeholder="Rechercher un événement…" aria-label="Recherche">
+  <select name="categorie" aria-label="Catégorie">
+    <option value="">Toutes les catégories</option>
+    {% for cat in categories %}
+      <option value="{{ cat }}" {% if cat == categorie_active %}selected{% endif %}>{{ cat }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-solid" type="submit">Filtrer</button>
+</form>
+
+{% if evenements %}
+  <div class="ticket-grid">
+    {% for e in evenements %}
+      <article class="ticket {% if e.est_complet %}ticket-soldout{% endif %}">
+        <div class="ticket-top">
+          <span class="ticket-cat">{{ e.categorie }}</span>
+          <h3 class="ticket-title">{{ e.titre }}</h3>
+          <p class="ticket-meta">
+            {{ e.date_evenement.strftime('%d %b %Y · %H:%M') }}<br>
+            {{ e.lieu }}
+          </p>
+        </div>
+
+        <!-- Ligne de perforation : la signature visuelle "talon de billet" -->
+        <div class="perf"><span class="notch notch-l"></span><span class="notch notch-r"></span></div>
+
+        <div class="ticket-stub">
+          <div class="stub-price">
+            {% if e.prix > 0 %}{{ '%.2f'|format(e.prix) }} $ {% else %}Gratuit{% endif %}
+          </div>
+          <div class="stub-places">
+            {% if e.est_complet %}
+              <span class="tag tag-out">Complet</span>
+            {% else %}
+              <span class="tag">{{ e.places_restantes }} places</span>
+            {% endif %}
+          </div>
+          <a class="btn btn-stub" href="{{ url_for('main.event_detail', event_id=e.id) }}">Voir</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <p>Aucun événement ne correspond. Essaie un autre mot-clé ou réinitialise le filtre.</p>
+    <a class="btn btn-ghost" href="{{ url_for('main.index') }}">Voir tous les événements</a>
+  </div>
+{% endif %}
+{% endblock %}

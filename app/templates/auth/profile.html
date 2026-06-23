@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Mon profil — Billetterie{% endblock %}
+
+{% block content %}
+<section class="profile-head">
+  <h1>Bonjour, {{ current_user.nom }}</h1>
+  <p class="muted">{{ current_user.email }} · Membre depuis {{ current_user.date_creation.strftime('%d %b %Y') }}</p>
+</section>
+
+<h2>Mes réservations</h2>
+{% if reservations %}
+  <div class="table-wrap"><table class="table">
+    <thead>
+      <tr><th>Événement</th><th>Date</th><th>Quantité</th><th>Statut</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for r in reservations %}
+        <tr>
+          <td>{{ r.event.titre }}</td>
+          <td>{{ r.event.date_evenement.strftime('%d %b %Y') }}</td>
+          <td>{{ r.quantite }}</td>
+          <td><span class="statut statut-{{ r.statut | replace(' ', '-') }}">{{ r.statut }}</span></td>
+          <td class="actions">
+            {% if r.statut == 'en attente' %}
+              <a class="btn btn-solid btn-sm" href="{{ url_for('booking.paiement', booking_id=r.id) }}">Payer</a>
+            {% endif %}
+            {% if r.statut != 'annulé' %}
+              <form method="post"
+                    action="{{ url_for('booking.annuler', booking_id=r.id) }}"
+                    data-confirm="Annuler cette réservation ?"
+                    style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-ghost btn-sm" type="submit">Annuler</button>
+              </form>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+{% else %}
+  <div class="empty">
+    <p>Tu n'as pas encore de réservation.</p>
+    <a class="btn btn-solid" href="{{ url_for('main.index') }}">Découvrir les événements</a>
+  </div>
+{% endif %}
+{% endblock %}

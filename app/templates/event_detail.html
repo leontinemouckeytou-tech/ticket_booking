@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ evenement.titre }} — Billetterie{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('main.index') }}">← Retour aux événements</a>
+
+<article class="detail">
+  <div class="detail-main">
+    <span class="ticket-cat">{{ evenement.categorie }}</span>
+    <h1>{{ evenement.titre }}</h1>
+    <p class="detail-meta">
+      <strong>Date :</strong> {{ evenement.date_evenement.strftime('%A %d %B %Y à %H:%M') }}<br>
+      <strong>Lieu :</strong> {{ evenement.lieu }}
+    </p>
+    <p class="detail-desc">{{ evenement.description }}</p>
+  </div>
+
+  <aside class="detail-stub">
+    <div class="stub-price-big">
+      {% if evenement.prix > 0 %}{{ '%.2f'|format(evenement.prix) }} $ {% else %}Gratuit{% endif %}
+    </div>
+    {% if evenement.est_complet %}
+      <p class="tag tag-out">Événement complet</p>
+    {% else %}
+      <p class="tag">{{ evenement.places_restantes }} places restantes</p>
+    {% endif %}
+
+    {% if evenement.est_passe %}
+      <p class="muted">Cet événement est déjà passé.</p>
+    {% elif evenement.est_complet %}
+      {# l'état "complet" est déjà affiché ci-dessus : pas de formulaire #}
+    {% elif current_user.is_authenticated %}
+      <!-- Formulaire de réservation (Sprint 3) -->
+      <form method="post" action="{{ url_for('booking.reserver', event_id=evenement.id) }}">
+        {{ booking_form.hidden_tag() }}
+        <label>{{ booking_form.quantite.label }}</label>
+        {{ booking_form.quantite(class="field", min=1, max=evenement.places_restantes) }}
+        {% for err in booking_form.quantite.errors %}<p class="err">{{ err }}</p>{% endfor %}
+        {{ booking_form.submit(class="btn btn-solid btn-block") }}
+      </form>
+    {% else %}
+      <a class="btn btn-solid btn-block" href="{{ url_for('auth.login') }}">
+        Connecte-toi pour réserver
+      </a>
+    {% endif %}
+  </aside>
+</article>
+{% endblock %}

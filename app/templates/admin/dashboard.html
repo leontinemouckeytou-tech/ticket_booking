@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Administration — Billetterie{% endblock %}
+
+{% block content %}
+<section class="admin-head">
+  <div>
+    <h1>Tableau de bord</h1>
+    <p class="muted">Gestion des événements et suivi des réservations.</p>
+  </div>
+  <a class="btn btn-solid" href="{{ url_for('admin.event_new') }}">+ Nouvel événement</a>
+</section>
+
+<!-- Statistiques -->
+<div class="stat-grid">
+  <div class="stat-card"><span class="stat-num">{{ stats.evenements }}</span><span class="stat-lbl">Événements</span></div>
+  <div class="stat-card"><span class="stat-num">{{ stats.reservations }}</span><span class="stat-lbl">Réservations actives</span></div>
+  <div class="stat-card"><span class="stat-num">{{ stats.utilisateurs }}</span><span class="stat-lbl">Utilisateurs</span></div>
+  <a class="stat-card stat-link" href="{{ url_for('admin.bookings') }}"><span class="stat-num">→</span><span class="stat-lbl">Voir les réservations</span></a>
+</div>
+
+<h2>Événements</h2>
+{% if evenements %}
+  <div class="table-wrap"><table class="table">
+    <thead>
+      <tr><th>Titre</th><th>Catégorie</th><th>Date</th><th>Places</th><th>Prix</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for e in evenements %}
+        <tr>
+          <td>{{ e.titre }}</td>
+          <td>{{ e.categorie }}</td>
+          <td>{{ e.date_evenement.strftime('%d %b %Y · %H:%M') }}</td>
+          <td>{{ e.places_restantes }} / {{ e.capacite }}</td>
+          <td>{% if e.prix > 0 %}{{ '%.2f'|format(e.prix) }} ${% else %}Gratuit{% endif %}</td>
+          <td class="actions">
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('admin.event_edit', event_id=e.id) }}">Modifier</a>
+            <form method="post" action="{{ url_for('admin.event_delete', event_id=e.id) }}"
+                  onsubmit="return confirm('Supprimer « {{ e.titre }} » et ses réservations ?');"
+                  style="display:inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-ghost btn-sm btn-danger" type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+{% else %}
+  <div class="empty">
+    <p>Aucun événement. Commence par en créer un.</p>
+    <a class="btn btn-solid" href="{{ url_for('admin.event_new') }}">+ Nouvel événement</a>
+  </div>
+{% endif %}
+{% endblock %}

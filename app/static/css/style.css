@@ -1,0 +1,220 @@
+/* =========================================================================
+   Billetterie — feuille de style
+   Identité : "talon de billet". Fond papier chaud, accent ambre (or des
+   billets), violet d'encre. La signature est la carte-billet perforée.
+   ========================================================================= */
+
+:root {
+  --paper:   #f6f3ec;   /* fond papier chaud */
+  --card:    #ffffff;
+  --ink:     #211c33;   /* violet d'encre, presque noir */
+  --plum:    #5b4b8a;   /* violet secondaire */
+  --amber:   #e0992f;   /* or du billet (accent) */
+  --amber-d: #b97714;
+  --line:    #e2dccd;
+  --muted:   #786f86;
+  --ok:      #2f7d56;
+  --warn:    #b5852a;
+  --danger:  #b23b3b;
+  --radius:  16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+.container { width: min(1080px, 92%); margin: 0 auto; }
+
+a { color: var(--plum); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3, .brand { font-family: "Space Grotesk", system-ui, sans-serif; }
+
+/* ---------- En-tête / navigation ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand-mark { color: var(--amber); letter-spacing: -3px; }
+.nav-links { display: flex; align-items: center; gap: 18px; }
+.nav-links a:not(.btn) { color: var(--ink); font-weight: 500; font-size: .95rem; }
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-block; padding: 9px 16px; border-radius: 999px;
+  font-weight: 600; font-size: .92rem; cursor: pointer; border: 1px solid transparent;
+  transition: transform .05s ease, background .15s ease; }
+.btn:hover { text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn-solid { background: var(--ink); color: #fff; }
+.btn-solid:hover { background: #322a4d; color: #fff; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-block { display: block; width: 100%; text-align: center; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-sm { padding: 5px 12px; font-size: .82rem; }
+
+/* ---------- Messages flash ---------- */
+.flash-zone { margin-top: 16px; }
+.flash { padding: 11px 16px; border-radius: 10px; margin-bottom: 10px; font-size: .93rem;
+  border: 1px solid; }
+.flash-success { background: #eaf6ef; border-color: #bfe2cd; color: var(--ok); }
+.flash-danger  { background: #faecec; border-color: #eecaca; color: var(--danger); }
+.flash-warning { background: #fbf3e3; border-color: #ecd9b0; color: var(--warn); }
+.flash-info    { background: #eef0fa; border-color: #d2d6f0; color: var(--plum); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 44px 0 26px; max-width: 640px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem;
+  font-weight: 600; color: var(--amber-d); margin: 0 0 10px; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; margin: 0 0 12px; }
+.lede { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+/* ---------- Barre de recherche ---------- */
+.search-bar { display: flex; gap: 10px; margin: 14px 0 30px; flex-wrap: wrap; }
+.search-bar input, .search-bar select {
+  padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; font: inherit; color: var(--ink); }
+.search-bar input { flex: 1 1 280px; }
+.search-bar select { flex: 0 0 auto; }
+
+/* ---------- Grille de billets (la signature) ---------- */
+.ticket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px; padding-bottom: 40px; }
+
+.ticket { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 6px 18px rgba(33,28,51,.05); transition: transform .12s ease, box-shadow .12s ease; }
+.ticket:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(33,28,51,.10); }
+.ticket-soldout { opacity: .72; }
+
+.ticket-top { padding: 18px 18px 14px; }
+.ticket-cat { display: inline-block; font-size: .68rem; text-transform: uppercase;
+  letter-spacing: .12em; font-weight: 600; color: var(--amber-d);
+  background: #fbf2df; padding: 3px 9px; border-radius: 999px; }
+.ticket-title { font-size: 1.18rem; margin: 10px 0 8px; line-height: 1.2; }
+.ticket-meta { color: var(--muted); font-size: .86rem; margin: 0; }
+
+/* Perforation : trait pointillé + deux encoches couleur "papier" sur les côtés */
+.perf { position: relative; height: 0; border-top: 2px dashed var(--line); margin: 4px 0; }
+.notch { position: absolute; top: -11px; width: 20px; height: 20px;
+  background: var(--paper); border-radius: 50%; }
+.notch-l { left: -11px; }
+.notch-r { right: -11px; }
+
+.ticket-stub { display: flex; align-items: center; gap: 10px; padding: 14px 18px 18px; }
+.stub-price { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.05rem; }
+.stub-places { margin-left: auto; }
+.tag { font-size: .76rem; font-weight: 600; color: var(--plum);
+  background: #eef0fa; padding: 4px 10px; border-radius: 999px; }
+.tag-out { color: var(--danger); background: #faecec; }
+.btn-stub { background: var(--amber); color: var(--ink); padding: 7px 14px; }
+.btn-stub:hover { background: var(--amber-d); color: #fff; }
+
+/* ---------- État vide ---------- */
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty p { margin-bottom: 16px; }
+
+/* ---------- Détail d'un événement ---------- */
+.back-link { display: inline-block; margin: 22px 0 10px; font-weight: 500; }
+.detail { display: grid; grid-template-columns: 1fr 300px; gap: 26px; padding-bottom: 50px; }
+.detail-main h1 { font-size: 2rem; margin: 12px 0; }
+.detail-meta { color: var(--muted); }
+.detail-desc { margin-top: 16px; white-space: pre-line; }
+.detail-stub { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; height: fit-content; box-shadow: 0 6px 18px rgba(33,28,51,.05); }
+.stub-price-big { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.8rem; }
+.detail-stub .tag { display: inline-block; margin: 12px 0 18px; }
+
+/* ---------- Formulaires d'authentification ---------- */
+.auth-card { max-width: 420px; margin: 40px auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 30px;
+  box-shadow: 0 6px 18px rgba(33,28,51,.05); }
+.auth-card h1 { font-size: 1.6rem; margin: 0 0 18px; }
+.auth-card label { display: block; font-size: .85rem; font-weight: 600; margin: 12px 0 5px; }
+.field { width: 100%; padding: 11px 13px; border: 1px solid var(--line);
+  border-radius: 10px; font: inherit; background: #fff; }
+.field:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-color: var(--plum); }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 500 !important; }
+.err { color: var(--danger); font-size: .82rem; margin: 5px 0 0; }
+.auth-card .btn-block { margin-top: 20px; }
+.auth-alt { text-align: center; margin-top: 16px; font-size: .9rem; color: var(--muted); }
+
+/* ---------- Profil / tableau ---------- */
+.profile-head { padding: 34px 0 8px; }
+.muted { color: var(--muted); }
+.table { width: 100%; border-collapse: collapse; margin: 12px 0 40px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 40px; }
+.table-wrap .table { margin: 0; }
+.table th, .table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.table th { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.table tr:last-child td { border-bottom: none; }
+.statut { font-size: .76rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.statut-confirmé { background: #eaf6ef; color: var(--ok); }
+.statut-en-attente { background: #fbf3e3; color: var(--warn); }
+.statut-annulé { background: #faecec; color: var(--danger); }
+
+/* ---------- Administration ---------- */
+.admin-head { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; padding: 34px 0 14px; flex-wrap: wrap; }
+.admin-head h1 { margin: 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 30px; }
+.stat-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 4px; }
+.stat-num { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.8rem; color: var(--ink); }
+.stat-lbl { font-size: .82rem; color: var(--muted); }
+.stat-link { text-decoration: none; transition: border-color .15s ease; }
+.stat-link:hover { border-color: var(--plum); text-decoration: none; }
+.actions { white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { background: #faecec; border-color: #eecaca; }
+
+/* Formulaire admin (création / édition d'événement) */
+.form-card { max-width: 640px; margin: 16px 0 50px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+  box-shadow: 0 6px 18px rgba(33,28,51,.05); }
+.form-card h1 { font-size: 1.6rem; margin: 0 0 16px; }
+.form-card label { display: block; font-size: .85rem; font-weight: 600; margin: 12px 0 5px; }
+.form-card textarea.field { resize: vertical; font-family: inherit; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+/* ---------- Paiement (Sprint 6) ---------- */
+.pay-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px;
+  align-items: start; padding-bottom: 50px; }
+.pay-layout .form-card { margin: 16px 0 0; }
+.sim-note { background: #eef0fa; border: 1px solid #d2d6f0; color: var(--plum);
+  font-size: .85rem; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; }
+.pay-summary { background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 22px; margin-top: 16px;
+  box-shadow: 0 6px 18px rgba(33,28,51,.05); }
+.pay-summary h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.pay-event { font-weight: 600; margin: 0; }
+.pay-line { display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--line); font-size: .92rem; }
+.pay-total { font-weight: 700; font-size: 1.1rem; border-bottom: none;
+  font-family: "Space Grotesk", sans-serif; }
+@media (max-width: 720px) { .pay-layout { grid-template-columns: 1fr; } }
+
+/* ---------- Pied de page ---------- */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted);
+  font-size: .85rem; padding: 22px 0; margin-top: 30px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .detail { grid-template-columns: 1fr; }
+  .nav-links { gap: 12px; font-size: .9rem; }
+  .nav-links a:not(.btn) { display: none; }   /* garde les actions clés sur mobile */
+}
+
+/* Respect des préférences de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

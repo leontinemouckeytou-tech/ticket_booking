@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Réservations — Administration{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.dashboard') }}">← Retour au tableau de bord</a>
+<h1>Toutes les réservations</h1>
+
+{% if reservations %}
+  <div class="table-wrap"><table class="table">
+    <thead>
+      <tr><th>#</th><th>Utilisateur</th><th>Événement</th><th>Quantité</th><th>Statut</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      {% for r in reservations %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.user.nom }}<br><span class="muted">{{ r.user.email }}</span></td>
+          <td>{{ r.event.titre }}</td>
+          <td>{{ r.quantite }}</td>
+          <td><span class="statut statut-{{ r.statut | replace(' ', '-') }}">{{ r.statut }}</span></td>
+          <td>{{ r.date_reservation.strftime('%d %b %Y · %H:%M') }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+{% else %}
+  <div class="empty"><p>Aucune réservation pour le moment.</p></div>
+{% endif %}
+{% endblock %}
